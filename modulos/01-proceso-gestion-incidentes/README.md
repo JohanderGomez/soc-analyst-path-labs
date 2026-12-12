@@ -1,0 +1,116 @@
+# 01 - Proceso de Gestión de Incidentes (Incident Handling Process)
+
+## 1. Nombre del módulo
+**Proceso de Gestión de Incidentes** (*Incident Handling Process*) — **Hack The Box Academy (SOC Analyst Path)**.
+
+---
+
+## 2. Descripción general
+Este módulo aborda la gestión integral de alertas e incidentes de seguridad desde la perspectiva de un analista SOC. A lo largo de los ejercicios prácticos se ejecutaron flujos reales de triaje, asignación de casos en una plataforma SIRP (*Security Incident Response Platform*), análisis de registros de eventos exportados de un SIEM/EDR, enriquecimiento de indicadores de compromiso (IoC) mediante inteligencia de amenazas externa y correlación de técnicas adversarias con el marco **MITRE ATT&CK**.
+
+---
+
+## 3. Objetivos de aprendizaje
+* Comprender y aplicar el ciclo de vida de la gestión y triaje de alertas e incidentes de seguridad.
+* Operar una plataforma de gestión de casos (**TheHive**) para revisar, asignar, documentar y enriquecer alertas activas.
+* Analizar registros de eventos exportados desde **Wazuh** para identificar compromiso de credenciales, persistencia, movimiento lateral, ejecución sospechosa de PowerShell y exfiltración de datos.
+* Correlacionar comportamientos maliciosos con identificadores de reglas y técnicas del marco **MITRE ATT&CK**.
+* Enriquecer indicadores sospechosos (direcciones IP y hashes) utilizando fuentes externas de Threat Intelligence (**VirusTotal**).
+
+---
+
+## 4. Conceptos y fundamentos técnicos
+* **Triaje y gestión de casos (SIRP):** Proceso de recepción, asignación y documentación estructurada de alertas para mantener trazabilidad durante una investigación.
+* **Acceso a credenciales (Credential Dumping):** Técnicas orientadas a extraer secretos de memoria o almacenes del sistema operativo, como el acceso al proceso `LSASS` (`T1003.001`) o el abuso de módulos de credenciales como `VaultCli.dll` (`T1555`).
+* **Telemetría de Windows y Sysmon:** Uso de identificadores de eventos clave (como el **Event ID 4688** para creación de procesos y seguimiento de procesos padre/hijo) para reconstruir la cadena de ejecución.
+* **Mecanismos de persistencia y ejecución remota:** Identificación de binarios asociados a ejecución remota de servicios y mantenimiento de acceso en endpoints (como `PSEXESVC.exe`).
+* **Ofuscación en PowerShell:** Inspección y decodificación de comandos codificados para revelar infraestructura de comando y control (C2) o descargas maliciosas y determinar el contexto de usuario comprometido.
+* **Enriquecimiento de IoCs (Threat Intelligence):** Validación de reputación, geolocalización (WHOIS) y archivos relacionados (*Files Referring*) asociados a direcciones IP externas sospechosas.
+
+---
+
+## 5. Herramientas utilizadas
+* **TheHive:** Plataforma de respuesta a incidentes utilizada para consultar alertas, asignarse casos, revisar reglas y agregar comentarios de enriquecimiento.
+* **Wazuh (Logs exportados):** Fuente de telemetría de endpoints y eventos de seguridad analizados mediante paquetes de exportación (`wazuh_export.zip` y `logs-wazuh.zip`).
+* **VirusTotal:** Plataforma de inteligencia de amenazas empleada para investigar reputación de direcciones IP, registros WHOIS y binarios vinculados.
+* **MITRE ATT&CK:** Marco de referencia utilizado para clasificar tácticas y técnicas detectadas en las alertas.
+
+---
+
+## 6. Entorno de laboratorio
+* **Plataforma de acceso:** **Pwnbox** de Hack The Box Academy (entorno de laboratorio basado en la nube).
+* **Componentes investigados:** Instancia web de TheHive, archivos comprimidos de logs exportados desde Wazuh (`wazuh_export.zip` y `logs-wazuh.zip`) y consultas externas en VirusTotal.
+
+---
+
+## 7. Procedimientos realizados paso a paso
+1. **Triaje y gestión de alertas en TheHive:**
+   * Consulta de alertas específicas por referencia e identificador de regla (incluyendo alertas de acceso a `LSASS` y carga del módulo `VaultCli.dll`).
+   * Asignación formal de alertas de ejecución de herramientas de volcado de credenciales (*Mimikatz*) para su revisión.
+   * Extracción de artefactos clave desde la descripción y resumen de las alertas (hashes MD5, cuentas de usuario involucradas e identificadores de técnicas MITRE ATT&CK).
+   * Documentación de hallazgos mediante comentarios dentro de las alertas abiertas (como el caso de inicio de sesión administrativo en ManageEngine Web Console).
+
+2. **Enriquecimiento de indicadores en VirusTotal:**
+   * Búsqueda de direcciones IP externas extraídas de los comentarios y alertas de TheHive.
+   * Revisión de la pestaña *Relations / Files Referring* para identificar ejecutables maliciosos asociados a la infraestructura externa.
+   * Consulta de registros *WHOIS Lookup* para determinar la ubicación geográfica de direcciones IP sospechosas.
+
+3. **Análisis de registros exportados de Wazuh:**
+   * Descarga y extracción de los paquetes de logs `wazuh_export.zip` y `logs-wazuh.zip`.
+   * Filtrado de eventos correspondientes a creación de procesos (**Event ID 4688**) para rastrear el proceso padre responsable de ejecutar herramientas de extracción de credenciales.
+   * Búsqueda de indicadores de persistencia en hosts específicos (revisión del campo `imagePath` en el equipo `DB01`).
+   * Rastreo de intentos de acceso a recursos compartidos de red (`\\fs01\projects`) para identificar cuentas implicadas.
+   * Detección de actividad de exfiltración mediante la correlación de transferencias de archivos (`diagnostics_data.zip`) hacia direcciones IP externas.
+   * Identificación y decodificación de un comando ofuscado de PowerShell dentro de `logs-wazuh.zip` para extraer la dirección IP remota contactada y la cuenta de dominio que ejecutó la instrucción.
+
+---
+
+## 8. Comandos utilizados y explicación de su funcionamiento
+*(Sección pendiente de detallar con los comandos específicos ejecutados en la terminal de Pwnbox para la extracción de archivos `.zip`, filtrado de registros de Wazuh y decodificación de PowerShell).*
+
+---
+
+## 9. Análisis de eventos, alertas o evidencias encontradas
+
+| Categoría de Investigación | Fuente Analizada | Hallazgo / Artefacto Observado | Relevancia en el Incidente |
+| :--- | :--- | :--- | :--- |
+| **Acceso a Credenciales (LSASS)** | TheHive (Alerta `67c202`) | Detección de acceso al proceso LSASS mapeada a técnica de *Credential Dumping*. | Confirma intento de extracción de credenciales en memoria. |
+| **Ejecución de Mimikatz** | TheHive | Ejecución de herramienta de extracción de credenciales bajo una cuenta de servicio de dominio. | Permite identificar el contexto de privilegios comprometido. |
+| **Abuso de almacén de credenciales** | TheHive (Regla `92153`) | Actividad anómala vinculada al módulo `VaultCli.dll` junto con su hash MD5 asociado. | Indica posible recolección de credenciales almacenadas en Windows Vault. |
+| **Proceso padre sospechoso** | Wazuh (`wazuh_export.zip`) | Evento **4688** que vincula un navegador web como proceso padre de una herramienta de volcado de credenciales. | Evidencia el vector inicial de ejecución en el endpoint. |
+| **Persistencia en Endpoint** | Wazuh (`wazuh_export.zip`) | Registro de servicio asociado a ejecución remota (`PSEXESVC.exe`) en el host `DB01`. | Señala movimiento lateral o establecimiento de ejecución persistente. |
+| **Acceso a recursos compartidos** | Wazuh (`wazuh_export.zip`) | Intento de conexión autenticado hacia el recurso de red `\\fs01\projects`. | Permite rastrear enumeración o movimiento lateral interno. |
+| **Exfiltración de datos** | Wazuh (`wazuh_export.zip`) | Transferencia saliente del archivo comprimido `diagnostics_data.zip` hacia una IP externa. | Confirma fuga potencial de información recopilada por el atacante. |
+| **Enriquecimiento Threat Intel** | TheHive + VirusTotal | Análisis de IPs externas en alerta de *ManageEngine Web Console*, identificando binarios referenciados y datos WHOIS. | Permite vincular la infraestructura atacante con malware conocido y atribución geográfica. |
+| **Ejecución de PowerShell ofuscado** | Wazuh (`logs-wazuh.zip`) | Comando codificado ejecutado por una cuenta de servicio que apunta a una dirección IP externa. | Revela comunicación C2 o descarga de payload adicional. |
+
+---
+
+## 10. Problemas encontrados y cómo fueron solucionados
+*(Sección pendiente de completar con los obstáculos técnicos encontrados durante el laboratorio y su resolución).*
+
+---
+
+## 11. Capturas de pantalla como evidencias
+*(Sección reservada para adjuntar capturas sanitizadas ubicadas en `./evidencias/`).*
+
+---
+
+## 12. Conocimientos adquiridos
+* Capacidad para gestionar el ciclo completo de una alerta en **TheHive**, desde su asignación hasta el enriquecimiento con inteligencia de amenazas.
+* Interpretación práctica de eventos de seguridad de Windows (como **Event ID 4688**) y campos clave en registros de **Wazuh** (`imagePath`, procesos padre/hijo, conexiones de red y recursos compartidos).
+* Identificación de indicadores de compromiso (hashes MD5, direcciones IP externas, rutas de binarios) y su correlación con el marco **MITRE ATT&CK**.
+* Análisis y decodificación de comandos de PowerShell sospechosos para descubrir infraestructura externa y cuentas comprometidas.
+
+---
+
+## 13. Aplicación de lo aprendido en un entorno SOC real
+En un **Centro de Operaciones de Seguridad (SOC Tier 1 / Junior)**, las habilidades practicadas en este módulo se aplican directamente en las operaciones diarias:
+* **Triaje y escalamiento:** Evaluar alertas entrantes en un SIRP/SOAR, asignar propiedad del caso y documentar cada hallazgo de forma clara para niveles superiores (Tier 2/IR).
+* **Caza básica e investigación de logs:** Inspeccionar telemetría de SIEM/EDR cuando ocurre un incidente de credenciales o movimiento lateral, reconstruyendo qué usuario ejecutó qué proceso y desde qué proceso padre.
+* **Enriquecimiento de alertas:** Validar direcciones IP y hashes contra plataformas como VirusTotal antes de solicitar bloqueos en firewall/proxy o aislamiento de endpoints.
+
+---
+
+## 14. Conclusión personal
+Completar el módulo **Proceso de Gestión de Incidentes** me permitió conectar la teoría del manejo de incidentes con el flujo real de investigación que ejecuta un analista SOC. Trabajar simultáneamente con una plataforma de gestión de casos como TheHive, registros exportados de Wazuh y fuentes de inteligencia como VirusTotal reforzó mi criterio para analizar evidencias de forma ordenada, correlacionar eventos entre sí y documentar hallazgos técnicos con precisión.
