@@ -112,7 +112,7 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
 * **Procedimiento y análisis técnico:**
   Se localizó y revisó en **TheHive** la alerta vinculada a la regla **`92153`**, disparada por actividad anómala relacionada con el módulo **`VaultCli.dll`** (*Windows Credential Vault Client Library*). Este componente del sistema operativo gestiona el acceso al Administrador de Credenciales de Windows (*Windows Vault*), por lo que su invocación o carga sospechosa suele asociarse a intentos de recolección de contraseñas almacenadas. Al inspeccionar los observables y metadatos técnicos de la alerta, se extrajo el hash criptográfico **MD5** asociado al artefacto implicado: **`FCDE97D37B7C0CADB3BC71267BEB5405`**. Documentar este hash como Indicador de Compromiso (IoC) permite realizar búsquedas retrospectivas (*threat hunting*) en otros endpoints mediante el SIEM/EDR y verificar su reputación en plataformas de inteligencia de amenazas.
 
-![Detalle de alerta regla 92153 y hash MD5 de VaultCli.dll en TheHive](./evidencias/03-thehive-regla-vaultcli-md5.png)
+![Detalle de alerta regla 92153 y hash MD5 de VaultCli.dll en TheHive](./Evidencias/03-thehive-regla-vaultcli-md5.png)
 
 ---
 
