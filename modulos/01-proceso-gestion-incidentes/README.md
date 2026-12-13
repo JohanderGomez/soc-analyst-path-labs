@@ -141,6 +141,15 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
 * **Análisis técnico:** Se revisaron los registros de auditoría de recursos compartidos de red para identificar intentos de descubrimiento interno y movimiento lateral (*SMB/Windows Admin Shares* / *Network Share Discovery* — **MITRE ATT&CK `T1021.002` / `T1135`**). Al inspeccionar las solicitudes dirigidas al recurso compartido **`\\fs01\projects`**, se identificó que el intento de conexión fue realizado utilizando la cuenta **`svc_admin`**. El uso de una cuenta de servicio con privilegios administrativos para explorar carpetas compartidas de proyectos representa un fuerte indicio de reconocimiento interno o enumeración previa a la recolección de información sensible, requiriendo verificar la legitimidad de la sesión, auditar los permisos del recurso en `fs01` y monitorear la actividad reciente de `svc_admin` en el dominio.
 
 ![Evidencia de intento de conexión de svc_admin al recurso compartido \\fs01\projects](./Evidencias/07-wazuh-acceso-recurso-fs01-projects.png)
+
+### Caso 8: Enriquecimiento de IoC en VirusTotal y documentación de hallazgos (`[InsightNexus] Admin Login via ManageEngine Web Console`)
+
+* **Fuente analizada:** Consola de gestión de casos **TheHive** (Alerta `[InsightNexus] Admin Login via ManageEngine Web Console`) y plataforma **VirusTotal**.
+* **Análisis técnico:** Se revisó en **TheHive** la alerta correspondiente a un inicio de sesión administrativo en la consola web de **ManageEngine**, extrayendo de los comentarios del caso la dirección IP externa sospechosa con prefijo `203.x.x.x`. Posteriormente, se realizó el enriquecimiento del Indicador de Compromiso (*Threat Intelligence Enrichment*) consultando dicha IP en **VirusTotal**. Al inspeccionar la pestaña de relaciones (*Relations*) dentro de la sección de **Archivos que hacen referencia** (*Referrer Files*), se identificó el binario malicioso asociado **`MangoJava.exe`**. Finalmente, se documentaron los hallazgos obtenidos como un comentario formal dentro de la alerta en TheHive para dejar trazabilidad de la infraestructura maliciosa vinculada al acceso administrativo.
+
+![Enriquecimiento en VirusTotal y artefacto MangoJava.exe vinculado a la IP de ManageEngine](./Evidencias/08-virustotal-manageengine-mangojava1.png)
+
+![Comentario de enriquecimiento registrado en TheHive](./Evidencias/08-virustotal-manageengine-mangojava2.png)
 ---
 
 ## 12. Conocimientos adquiridos
