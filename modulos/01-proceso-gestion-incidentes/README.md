@@ -105,6 +105,15 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
   Se tomó propiedad de la alerta correspondiente a la ejecución de **Mimikatz** asignándola al usuario analista en **TheHive** para iniciar su triaje formal. Al revisar la descripción detallada y el resumen ejecutivo del evento, se identificó la cuenta de servicio bajo la cual se ejecutó la herramienta de extracción de credenciales: **`insight\svc_deployer`**. Determinar el contexto de usuario (`dominio\usuario`) es un paso crítico en la respuesta a incidentes, ya que permite delimitar si se trata de una cuenta privilegiada o de despliegue automatizado comprometida, y orienta la contención inmediata (restablecimiento de credenciales, revisión de sesiones activas y auditoría de movimientos laterales asociados a dicha identidad).
 
 ![Asignación de alerta Mimikatz y cuenta involucrada en TheHive](./Evidencias/02-thehive-asignacion-mimikatz.png)
+
+### Caso 3: Extracción de Indicadores de Compromiso (Hash MD5) en alerta de `VaultCli.dll` (Regla `92153`)
+
+* **Fuente analizada:** Consola de gestión de casos **TheHive** (Alerta asociada a la regla `92153`).
+* **Procedimiento y análisis técnico:**
+  Se localizó y revisó en **TheHive** la alerta vinculada a la regla **`92153`**, disparada por actividad anómala relacionada con el módulo **`VaultCli.dll`** (*Windows Credential Vault Client Library*). Este componente del sistema operativo gestiona el acceso al Administrador de Credenciales de Windows (*Windows Vault*), por lo que su invocación o carga sospechosa suele asociarse a intentos de recolección de contraseñas almacenadas. Al inspeccionar los observables y metadatos técnicos de la alerta, se extrajo el hash criptográfico **MD5** asociado al artefacto implicado: **`FCDE97D37B7C0CADB3BC71267BEB5405`**. Documentar este hash como Indicador de Compromiso (IoC) permite realizar búsquedas retrospectivas (*threat hunting*) en otros endpoints mediante el SIEM/EDR y verificar su reputación en plataformas de inteligencia de amenazas.
+
+![Detalle de alerta regla 92153 y hash MD5 de VaultCli.dll en TheHive](./evidencias/03-thehive-regla-vaultcli-md5.png)
+
 ---
 
 ## 12. Conocimientos adquiridos
