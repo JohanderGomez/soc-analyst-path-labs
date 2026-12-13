@@ -120,6 +120,13 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
 * **Análisis técnico:** Se descomprimió y analizó el paquete de telemetría exportado desde **Wazuh** filtrando los registros correspondientes al **Event ID `4688`** (*A new process has been created*) vinculados con actividad de extracción de credenciales (*credential dumping*). Al correlacionar la cadena de creación de procesos (*Parent-Child Process Relationship*) dentro del evento sospechoso, se identificó como proceso padre (`ParentProcessName` / `Creator Process Name`) el ejecutable **`C:\Program Files\Mozilla Firefox\firefox.exe`**. Detectar que un navegador web actúa como proceso creador de una herramienta ofensiva indica un probable vector inicial basado en descarga maliciosa (*drive-by download*), ejecución de carga útil desde el navegador o explotación del cliente web, permitiendo acotar el origen del compromiso en el endpoint afectado.
 
 ![Trazabilidad de proceso padre en Event ID 4688 dentro de los logs de Wazuh](./Evidencias/04-wazuh-eventid-4688-parent-process.png)
+
+### Caso 5: Identificación de mecanismo de persistencia en el host `DB01` (`PSEXESVC.exe`)
+
+* **Fuente analizada:** Registros de eventos de seguridad y sistema exportados desde **Wazuh** (Host `DB01`).
+* **Análisis técnico:** Se filtraron los eventos de telemetría asociados a la creación o instalación de nuevos servicios del sistema (como el **Event ID `7045`** / **`4697`**) para detectar técnicas de persistencia y ejecución remota. Al inspeccionar los registros correspondientes al servidor **`DB01`**, se identificó el registro de un servicio cuyo campo **`imagePath`** apunta al binario **`C:\Windows\PSEXESVC.exe`**. La instalación del ejecutable de servicio de **PsExec** en el directorio del sistema confirma el despliegue de herramientas de administración remota para movimiento lateral o ejecución persistente de comandos con privilegios de sistema (`NT AUTHORITY\SYSTEM`), representando un hallazgo crítico que exige la detención y eliminación del servicio, el bloqueo del binario y la auditoría inmediata de las cuentas empleadas para el acceso remoto a `DB01`.
+
+![Evidencia de persistencia mediante servicio PSEXESVC.exe en el host DB01](./Evidencias/05-wazuh-persistencia-db01-psexesvc.png)
 ---
 
 ## 12. Conocimientos adquiridos
