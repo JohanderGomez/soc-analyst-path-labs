@@ -127,6 +127,13 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
 * **Análisis técnico:** Se filtraron los eventos de telemetría asociados a la creación o instalación de nuevos servicios del sistema (como el **Event ID `7045`** / **`4697`**) para detectar técnicas de persistencia y ejecución remota. Al inspeccionar los registros correspondientes al servidor **`DB01`**, se identificó el registro de un servicio cuyo campo **`imagePath`** apunta al binario **`C:\Windows\PSEXESVC.exe`**. La instalación del ejecutable de servicio de **PsExec** en el directorio del sistema confirma el despliegue de herramientas de administración remota para movimiento lateral o ejecución persistente de comandos con privilegios de sistema (`NT AUTHORITY\SYSTEM`), representando un hallazgo crítico que exige la detención y eliminación del servicio, el bloqueo del binario y la auditoría inmediata de las cuentas empleadas para el acceso remoto a `DB01`.
 
 ![Evidencia de persistencia mediante servicio PSEXESVC.exe en el host DB01](./Evidencias/05-wazuh-persistencia-db01-psexesvc.png)
+
+### Caso 6: Detección de exfiltración de datos hacia servidor externo (`93.184.216.34`)
+
+* **Fuente analizada:** Registros de red y telemetría de salida exportados desde **Wazuh** (Tráfico saliente / carga de archivos).
+* **Análisis técnico:** Se auditaron los registros de conexiones salientes y transferencias de archivos para identificar posibles fugas de información (*Exfiltration Over Web Service* / *Exfiltration Over Alternative Protocol* — **MITRE ATT&CK `T1041` / `T1567`**). Al rastrear el envío del archivo comprimido **`diagnostics_data.zip`**, se determinó que la carga útil fue transmitida hacia la dirección IP pública externa **`93.184.216.34`**. La identificación de este Indicador de Compromiso (IoC) de red resulta fundamental para la fase de contención, permitiendo aplicar bloqueos inmediatos en el firewall perimetral/proxy, revisar si otros hosts internos establecieron comunicación con dicha IP y evaluar el alcance de los datos comprometidos dentro del paquete empaquetado.
+
+![Evidencia de exfiltración de diagnostics_data.zip hacia la IP 93.184.216.34](./Evidencias/06-wazuh-exfiltracion-ip-externa.png)
 ---
 
 ## 12. Conocimientos adquiridos
