@@ -49,7 +49,7 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
    * Asignación formal de alertas de ejecución de herramientas de volcado de credenciales (*Mimikatz*) para su revisión.
    * Extracción de artefactos clave desde la descripción y resumen de las alertas (hashes MD5, cuentas de usuario involucradas e identificadores de técnicas MITRE ATT&CK).
    * Documentación de hallazgos mediante comentarios dentro de las alertas abiertas (como el caso de inicio de sesión administrativo en ManageEngine Web Console).
-
+---
 2. **Enriquecimiento de indicadores en VirusTotal:**
    * Búsqueda de direcciones IP externas extraídas de los comentarios y alertas de TheHive.
    * Revisión de la pestaña *Relations / Files Referring* para identificar ejecutables maliciosos asociados a la infraestructura externa.
@@ -134,6 +134,13 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
 * **Análisis técnico:** Se auditaron los registros de conexiones salientes y transferencias de archivos para identificar posibles fugas de información (*Exfiltration Over Web Service* / *Exfiltration Over Alternative Protocol* — **MITRE ATT&CK `T1041` / `T1567`**). Al rastrear el envío del archivo comprimido **`diagnostics_data.zip`**, se determinó que la carga útil fue transmitida hacia la dirección IP pública externa **`93.184.216.34`**. La identificación de este Indicador de Compromiso (IoC) de red resulta fundamental para la fase de contención, permitiendo aplicar bloqueos inmediatos en el firewall perimetral/proxy, revisar si otros hosts internos establecieron comunicación con dicha IP y evaluar el alcance de los datos comprometidos dentro del paquete empaquetado.
 
 ![Evidencia de exfiltración de diagnostics_data.zip hacia la IP 93.184.216.34](./Evidencias/06-wazuh-exfiltracion-ip-externa.png)
+
+### Caso 7: Detección de intento de acceso a recurso compartido (`\\fs01\projects`) por `svc_admin`
+
+* **Fuente analizada:** Registros de auditoría de acceso a objetos y recursos compartidos de Windows exportados desde **Wazuh** (Event ID `5140` / `5145`).
+* **Análisis técnico:** Se revisaron los registros de auditoría de recursos compartidos de red para identificar intentos de descubrimiento interno y movimiento lateral (*SMB/Windows Admin Shares* / *Network Share Discovery* — **MITRE ATT&CK `T1021.002` / `T1135`**). Al inspeccionar las solicitudes dirigidas al recurso compartido **`\\fs01\projects`**, se identificó que el intento de conexión fue realizado utilizando la cuenta **`svc_admin`**. El uso de una cuenta de servicio con privilegios administrativos para explorar carpetas compartidas de proyectos representa un fuerte indicio de reconocimiento interno o enumeración previa a la recolección de información sensible, requiriendo verificar la legitimidad de la sesión, auditar los permisos del recurso en `fs01` y monitorear la actividad reciente de `svc_admin` en el dominio.
+
+![Evidencia de intento de conexión de svc_admin al recurso compartido \\fs01\projects](./Evidencias/07-wazuh-acceso-recurso-fs01-projects.png)
 ---
 
 ## 12. Conocimientos adquiridos
