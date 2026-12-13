@@ -98,6 +98,13 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
 
 ![Alerta 67c202](./Evidencias/01-thehive-alerta-lsass.png)
 
+### Caso 2: Asignación de alerta y atribución de ejecución de Mimikatz
+
+* **Fuente analizada:** Consola de gestión de casos **TheHive** (Alerta de detección de Mimikatz).
+* **Procedimiento y análisis técnico:**
+  Se tomó propiedad de la alerta correspondiente a la ejecución de **Mimikatz** asignándola al usuario analista en **TheHive** para iniciar su triaje formal. Al revisar la descripción detallada y el resumen ejecutivo del evento, se identificó la cuenta de servicio bajo la cual se ejecutó la herramienta de extracción de credenciales: **`insight\svc_deployer`**. Determinar el contexto de usuario (`dominio\usuario`) es un paso crítico en la respuesta a incidentes, ya que permite delimitar si se trata de una cuenta privilegiada o de despliegue automatizado comprometida, y orienta la contención inmediata (restablecimiento de credenciales, revisión de sesiones activas y auditoría de movimientos laterales asociados a dicha identidad).
+
+![Asignación de alerta Mimikatz y cuenta involucrada en TheHive](./Evidencias/02-thehive-asignacion-mimikatz.png)
 ---
 
 ## 12. Conocimientos adquiridos
