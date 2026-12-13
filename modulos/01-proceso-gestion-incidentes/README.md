@@ -87,8 +87,10 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
 ---
 
 ## 10. Problemas encontrados y cómo fueron solucionados
-*(Sección pendiente de completar con los obstáculos técnicos encontrados durante el laboratorio y su resolución).*
 
+* **Correlación de eventos dispersos en exportaciones de Wazuh (`wazuh_export.zip` y `logs-wazuh.zip`):** Al analizar grandes volúmenes de registros en formato plano/JSON, identificar la relación entre procesos padre e hijo (`Event ID 4688`) y cuentas de servicio requería filtrar ruido operativo. Se solucionó aislando los campos clave (`ParentProcessName`, `imagePath`, `SubjectUserName`) y correlacionando las marcas de tiempo con las alertas previas de TheHive.
+* **Ofuscación de comandos maliciosos en PowerShell:** El comando ejecutado por `CORP\svc-update` se encontraba codificado en Base64 (`-EncodedCommand`), impidiendo su lectura directa en los registros. Se resolvió extrayendo la carga útil y aplicando decodificación mediante **CyberChef** (`From Base64`), revelando el script descargador (`deploy-definitions.ps1`) y la IP externa de infraestructura maliciosa (`198.51.100.24`).
+* **Estandarización y renderizado de evidencias técnicas en GitHub:** Durante la documentación en Markdown, los nombres de archivos con espacios o caracteres especiales impedían la visualización directa de las capturas. Se solucionó estableciendo una convención estricta de nomenclatura en minúsculas con guiones (`01-...png` a `11-...png`) dentro de `./Evidencias/`.
 ---
 
 ## 11. Desarrollo de Casos Prácticos y Evidencias Técnicas
