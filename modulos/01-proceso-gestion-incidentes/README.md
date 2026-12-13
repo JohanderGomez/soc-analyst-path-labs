@@ -91,7 +91,7 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
 
 ---
 
-## 11. Análisis de eventos, alertas y evidencias
+## 11. Desarrollo de Casos Prácticos y Evidencias Técnicas
 ### Caso 1: Triaje y clasificación MITRE ATT&CK de acceso a LSASS (Alerta `67c202`)
 * **Fuente analizada:** Consola de gestión de casos **TheHive** (Alerta ref. `67c202`).
 * **Análisis técnico:** Se filtró en TheHive la alerta con referencia `67c202`, generada por un intento de acceso anómalo al proceso `lsass.exe`. Al inspeccionar los metadatos y etiquetas de detección, se confirmó su mapeo con la sub-técnica **`T1003.001`** (*OS Credential Dumping: LSASS Memory*) de **MITRE ATT&CK**.
