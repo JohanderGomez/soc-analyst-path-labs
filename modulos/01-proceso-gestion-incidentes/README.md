@@ -150,6 +150,15 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
 ![Enriquecimiento en VirusTotal y artefacto MangoJava.exe vinculado a la IP de ManageEngine](./Evidencias/08-virustotal-manageengine-mangojava1.png)
 
 ![Comentario de enriquecimiento registrado en TheHive](./Evidencias/08-virustotal-manageengine-mangojava2.png)
+
+### Caso 9: Enriquecimiento WHOIS y atribución geográfica de IP externa en VirusTotal (`198.x.x.x`)
+
+* **Fuente analizada:** Plataforma de inteligencia de amenazas **VirusTotal** (Pestaña *Details* / Registro *WHOIS*) y alerta asociada en **TheHive**.
+* **Análisis técnico:** Se extrajo la dirección IP externa con prefijo **`198.x.x.x`** involucrada en el incidente y se inspeccionaron sus metadatos de registro dentro de la pestaña **Details** en **VirusTotal**. Al analizar la respuesta de la consulta **WHOIS** (*Whois Lookup*), se determinó que la infraestructura de red asignada a dicha dirección IP se encuentra registrada y geolocalizada en la ciudad de **`Los Angeles`**. Verificar los datos WHOIS (ciudad, ASN, bloque CIDR y organización proveedora) permite contextualizar el origen de la infraestructura utilizada por el atacante, distinguir entre proveedores de alojamiento cloud/VPN y redes legítimas de socios comerciales, y enriquecer el perfil de amenaza dentro del reporte del caso.
+
+![Consulta WHOIS en VirusTotal mostrando la ciudad Los Angeles para la IP 198.x.x.x](./Evidencias/09-virustotal-whois-los-angeles1.png)
+
+![Segunda evidencia complementaria del Caso 9](./Evidencias/09-virustotal-whois-los-angeles2.png)
 ---
 
 ## 12. Conocimientos adquiridos
