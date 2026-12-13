@@ -114,6 +114,12 @@ Este módulo aborda la gestión integral de alertas e incidentes de seguridad de
 
 ![Detalle de alerta regla 92153 y hash MD5 de VaultCli.dll en TheHive](./Evidencias/03-thehive-regla-vaultcli-md5.png)
 
+### Caso 4: Trazabilidad de ejecución mediante Event ID 4688 en registros exportados de Wazuh
+
+* **Fuente analizada:** Registros de eventos de seguridad de Windows exportados desde **Wazuh** (`wazuh_export.zip` / Event ID `4688`).
+* **Análisis técnico:** Se descomprimió y analizó el paquete de telemetría exportado desde **Wazuh** filtrando los registros correspondientes al **Event ID `4688`** (*A new process has been created*) vinculados con actividad de extracción de credenciales (*credential dumping*). Al correlacionar la cadena de creación de procesos (*Parent-Child Process Relationship*) dentro del evento sospechoso, se identificó como proceso padre (`ParentProcessName` / `Creator Process Name`) el ejecutable **`C:\Program Files\Mozilla Firefox\firefox.exe`**. Detectar que un navegador web actúa como proceso creador de una herramienta ofensiva indica un probable vector inicial basado en descarga maliciosa (*drive-by download*), ejecución de carga útil desde el navegador o explotación del cliente web, permitiendo acotar el origen del compromiso en el endpoint afectado.
+
+![Trazabilidad de proceso padre en Event ID 4688 dentro de los logs de Wazuh](./Evidencias/04-wazuh-eventid-4688-parent-process.png)
 ---
 
 ## 12. Conocimientos adquiridos
