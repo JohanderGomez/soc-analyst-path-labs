@@ -101,6 +101,14 @@ Este módulo ofrece una visión general concisa pero completa de la Gestión de 
 
 ![Identificación de la cuenta deshabilitada anni en Kibana mediante consulta KQL](./Evidencias/01-kibana-kql-cuenta-deshabilitada-anni.png.png)
 
+
+## Caso 2: Filtrado de eventos mediante comodines y expresiones regulares en KQL (8 aciertos)
+
+* **Fuente analizada:** **Elastic Stack / Kibana** (módulo **Discover**, patrón de índice `windows*`, rango temporal *Last 15 years*).
+* **Análisis técnico:** Sobre el mismo conjunto de registros en **`windows*`** dentro de Kibana, se ejecutó la consulta en **KQL (*Kibana Query Language*)** utilizando **comodines (*wildcards*) y expresiones regulares** para localizar coincidencias parciales y patrones específicos dentro de los campos indexados. La búsqueda devolvió exactamente **8 resultados (*hits*)**. En un entorno SOC, dominar comodines y expresiones regulares en KQL permite ampliar la visibilidad durante el triaje y la caza de amenazas (*Threat Hunting*) cuando los nombres de procesos, rutas de archivo, dominios o comandos varían ligeramente o presentan signos de ofuscación.
+
+![Consulta KQL con comodines y expresiones regulares en Kibana devolviendo 8 aciertos](./Evidencias/02-kibana-kql-comodines-regex-8-aciertos.png)
+
 ---
 
 12. Conocimientos Adquiridos
