@@ -94,8 +94,6 @@ Este módulo ofrece una visión general concisa pero completa de la Gestión de 
 
 11. Desarrollo de Casos Prácticos y Evidencias Técnicas
 
----
-
 Caso 1: (Título del Ejercicio o Investigación)
 
 • Fuente analizada: Elastic Stack / Kibana (índice o fuente de logs).
