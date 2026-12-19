@@ -1,0 +1,127 @@
+README - Módulo 02: Fundamentos de la Monitorización de Seguridad y SIEM.
+
+1. Nombre del Módulo
+
+Fundamentos de la Monitorización de Seguridad y SIEM (Security Monitoring & SIEM Fundamentals) — Hack The Box Academy (SOC Analyst Path).
+
+---
+
+2. Descripción General
+
+Este módulo ofrece una visión general concisa pero completa de la Gestión de Información y Eventos de Seguridad (SIEM) y Elastic Stack. Explica el funcionamiento esencial de un Centro de Operaciones de Seguridad (SOC), explora la aplicación del marco MITRE ATT&CK en los SOC e introduce el desarrollo de consultas SIEM mediante KQL (Kibana Query Language). Con un enfoque en habilidades prácticas, el módulo guía el desarrollo de casos de uso y visualizaciones SIEM utilizando Elastic Stack.
+
+---
+
+3. Objetivos de Aprendizaje
+
+• Comprender el funcionamiento esencial, los roles y los procesos de un Centro de Operaciones de Seguridad (SOC).
+
+• Entender la arquitectura de un SIEM y el flujo de ingestión, indexación y análisis de registros en Elastic Stack.
+
+• Aplicar el marco MITRE ATT&CK en la detección, clasificación y análisis de amenazas dentro de un SOC.
+
+• Desarrollar consultas efectivas de búsqueda y filtrado mediante KQL (Kibana Query Language).
+
+• Diseñar y construir casos de uso de detección y visualizaciones SIEM en Kibana.
+
+• Reproducir ejemplos de detección en un entorno de laboratorio y completar la evaluación práctica de habilidades (Skills Assessment).
+
+---
+
+4. Conceptos y Fundamentos Técnicos
+
+• Operaciones de un SOC: Funciones principales, niveles de escalamiento, monitorización continua y gestión de alertas dentro de un Centro de Operaciones de Seguridad.
+
+• Arquitectura SIEM y Elastic Stack: Ingestión de telemetría, normalización, almacenamiento, búsqueda y correlación centralizada de eventos de seguridad.
+
+• MITRE ATT&CK en el SOC: Uso de tácticas, técnicas y procedimientos (TTPs) para mapear alertas, identificar brechas de visibilidad y estructurar casos de uso de detección.
+
+• KQL (Kibana Query Language): Sintaxis, operadores lógicos y filtros estructurados para explorar índices y aislar comportamientos anómalos en grandes volúmenes de logs.
+
+• Casos de uso y visualizaciones SIEM: Traducción de escenarios de ataque en reglas de detección y paneles (dashboards) accionables para la toma de decisiones del analista.
+
+---
+
+5. Herramientas Utilizadas
+
+• Elastic Stack (ELK): Plataforma SIEM utilizada para la ingestión, indexación, almacenamiento y análisis de registros de seguridad.
+
+• Kibana: Interfaz web empleada para la exploración de eventos, ejecución de consultas KQL y creación de visualizaciones y dashboards.
+
+• KQL (Kibana Query Language): Lenguaje de consulta para el filtrado preciso y la búsqueda de telemetría dentro de Elastic Stack.
+
+• MITRE ATT&CK: Marco de referencia para mapear las técnicas y tácticas abordadas en los casos de uso y ejemplos de detección.
+
+---
+
+6. Entorno de Laboratorio
+
+• Plataforma de acceso: Equipo host interactivo proporcionado por Hack The Box Academy en las secciones prácticas o máquina virtual local.
+
+• Componentes investigados: Instancia de Elastic Stack / Kibana y conjuntos de registros de seguridad utilizados en los ejercicios guiados y en la evaluación práctica de habilidades (Skills Assessment).
+
+---
+
+7. Procedimientos Realizados Paso a Paso
+
+(Sección pendiente de detallar con los pasos ejecutados en las secciones interactivas y la evaluación de habilidades conforme avances en el módulo).
+
+1. Exploración del entorno Elastic Stack / Kibana: (Pendiente de completar).
+
+2. Desarrollo y ejecución de consultas KQL: (Pendiente de completar).
+
+3. Creación de casos de uso y visualizaciones SIEM: (Pendiente de completar).
+
+4. Resolución de la evaluación práctica de habilidades (Skills Assessment): (Pendiente de completar).
+
+---
+
+8. Comandos y Consultas KQL Utilizadas
+
+(Sección pendiente de detallar con las consultas KQL, filtros y comandos específicos utilizados durante los ejercicios del módulo).
+
+---
+
+9. Análisis de Eventos, Alertas y Evidencias Encontradas
+
+---
+
+10. Problemas Encontrados y Soluciones Aplicadas
+
+(Sección pendiente de completar con los obstáculos técnicos encontrados durante los ejercicios de Elastic Stack y KQL, junto con su resolución).
+
+---
+
+11. Desarrollo de Casos Prácticos y Evidencias Técnicas
+
+---
+
+Caso 1: (Título del Ejercicio o Investigación)
+
+• Fuente analizada: Elastic Stack / Kibana (índice o fuente de logs).
+
+• Análisis técnico: (Descripción del evento, consulta KQL aplicada, hallazgos obtenidos y su relevancia técnica en el incidente).
+
+---
+
+12. Conocimientos Adquiridos
+
+(Sección pendiente de completar al finalizar el módulo).
+
+---
+
+13. Aplicación en un Entorno SOC Real
+
+En un Centro de Operaciones de Seguridad (SOC Tier 1 / Junior), las habilidades de este módulo se aplican directamente en las operaciones diarias:
+
+• Monitorización continua en SIEM: Explorar e investigar alertas centralizadas en plataformas basadas en Elastic Stack.
+
+• Búsqueda y filtrado con KQL: Redactar consultas precisas para reducir ruido operativo, rastrear eventos relacionados y acelerar el triaje.
+
+• Mapeo MITRE ATT&CK y visualización: Estructurar casos de uso y paneles de control que faciliten la detección temprana de amenazas y el seguimiento de métricas del SOC.
+
+---
+
+14. Conclusión Personal
+
+(Sección pendiente de completar al finalizar el módulo).
