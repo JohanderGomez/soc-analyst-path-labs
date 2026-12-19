@@ -94,11 +94,12 @@ Este módulo ofrece una visión general concisa pero completa de la Gestión de 
 
 11. Desarrollo de Casos Prácticos y Evidencias Técnicas
 
-Caso 1: (Título del Ejercicio o Investigación)
+## Caso 1: Identificación de cuenta de usuario deshabilitada mediante operadores de comparación en KQL (`anni`)
 
-• Fuente analizada: Elastic Stack / Kibana (índice o fuente de logs).
+* **Fuente analizada:** **Elastic Stack / Kibana** (módulo **Discover**, patrón de índice `windows*`, rango temporal *Last 15 years*).
+* **Análisis técnico:** Se accedió a la interfaz web de Kibana (`http://[Target_IP]:5601`) y se seleccionó el patrón de índice **`windows*`** con un rango de tiempo de los últimos 15 años para abarcar la totalidad de los registros disponibles. Posteriormente, se ejecutó la consulta en **KQL (*Kibana Query Language*)** utilizando **operadores de comparación** para filtrar los eventos asociados a la deshabilitación de cuentas de usuario en Windows. Al inspeccionar los resultados devueltos por Elastic, se identificó que la cuenta deshabilitada corresponde al usuario **`anni`**. En un entorno SOC, monitorear y consultar eventos de modificación o deshabilitación de cuentas permite detectar acciones administrativas inesperadas, posibles bloqueos provocados por atacantes para denegar acceso legítimo (*Account Access Removal* — **MITRE ATT&CK `T1531`**) o la contención de identidades comprometidas.
 
-• Análisis técnico: (Descripción del evento, consulta KQL aplicada, hallazgos obtenidos y su relevancia técnica en el incidente).
+![Identificación de la cuenta deshabilitada anni en Kibana mediante consulta KQL](./Evidencias/01-kibana-kql-cuenta-deshabilitada-anni.png)
 
 ---
 
