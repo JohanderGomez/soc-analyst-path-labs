@@ -123,6 +123,13 @@ Este módulo ofrece una visión general concisa pero completa de la Gestión de 
   Finalmente, se asignó un título descriptivo a la visualización y se guardó el panel de control. Este caso de uso permite a un SOC detectar de forma temprana intentos de fuerza bruta o *password spraying* sobre cuentas reales, reduciendo falsos positivos generados por tráfico de cuentas de máquina.
 
 ![Panel de control y visualización de intentos de inicio de sesión fallidos (Event ID 4625) refinada en Kibana](./Evidencias/03-kibana-dashboard-event-4625-refinado.png)
+
+## Caso 4: Recuento de intentos de inicio de sesión fallidos de la cuenta de servicio `sql-svc1` (2 eventos)
+
+* **Fuente analizada:** **Elastic Stack / Kibana** (módulo **Dashboard**, visualización refinada *"Intentos de inicio de sesión fallidos [Todos los usuarios]"*, patrón de índice `windows*`, canal `Security`, **Event ID `4625`**).
+* **Análisis técnico:** A partir del panel de control y la visualización refinada en Kibana, se inspeccionó la tabla ordenada de intentos de inicio de sesión fallidos (**Event ID `4625`**) filtrada para excluir cuentas de máquina (`NOT user.name: *$ AND winlog.channel.keyword: Security`). Al localizar la cuenta de servicio **`sql-svc1`**, se confirmó que registra exactamente **2 intentos de inicio de sesión fallidos** (*Count of records = 2*). En un entorno SOC, monitorear fallos de autenticación en cuentas de servicio (como `sql-svc1`) es crítico, ya que suelen tener privilegios elevados y son objetivos frecuentes de ataques de fuerza bruta, *password spraying* o intentos de uso indebido con credenciales desactualizadas o comprometidas.
+
+![Recuento de 2 intentos de inicio de sesión fallidos para la cuenta sql-svc1 en Kibana](./Evidencias/04-kibana-dashboard-sql-svc1-2-fallidos.png)
 ---
 
 12. Conocimientos Adquiridos
