@@ -109,6 +109,20 @@ Este módulo ofrece una visión general concisa pero completa de la Gestión de 
 
 ![Consulta KQL con comodines y expresiones regulares en Kibana devolviendo 8 aciertos](./Evidencias/02-kibana-kql-comodines-regex-8-aciertos.png)
 
+## Caso 3: Creación y refinamiento de un panel de control y visualización SIEM en Kibana (Intentos de inicio de sesión fallidos — Event ID 4625)
+
+* **Fuente analizada:** **Elastic Stack / Kibana** (módulo **Dashboard / Lens**, patrón de índice `windows*`, rango temporal *Last 15 years*, canal `Security`).
+* **Análisis técnico:** Se eliminó el panel predeterminado `SOC-Alerts` y se construyó un nuevo panel de control desde cero con una visualización de tipo **Tabla** enfocada en monitorear intentos de inicio de sesión fallidos en Windows (**Event ID `4625`**). Durante la configuración inicial se utilizaron los campos `user.name.keyword`, `host.hostname.keyword` y la métrica de recuento (*Count*), empleando los subcampos **`.keyword`** por ser los adecuados para agregaciones exactas en Elasticsearch. Posteriormente, se refinó la visualización para cumplir con los requerimientos del gerente del SOC:
+  * **Renombrado de columnas y ordenación:** Se ajustaron las etiquetas de las columnas para mayor claridad y se ordenaron los resultados por cantidad de eventos (*Count of records*).
+  * **Enriquecimiento del contexto:** Se incorporó el campo **`winlog.logon.type.keyword`** para identificar el tipo de inicio de sesión utilizado en cada intento fallido.
+  * **Exclusión de ruido y hosts específicos:** Se aplicaron filtros para excluir los equipos **`DESKTOP-DPOESND`**, **`WIN-OK9BH1BCKSD`** y **`WIN-RMMGJA7T9TC`**.
+  * **Filtrado de cuentas de equipo mediante KQL:** Se aplicó la siguiente consulta para descartar las cuentas de computadora (terminadas en `$`) y acotar la búsqueda exclusivamente al canal de seguridad de Windows:
+    ```kql
+    NOT user.name: *$ AND winlog.channel.keyword: Security
+    ```
+  Finalmente, se asignó un título descriptivo a la visualización y se guardó el panel de control. Este caso de uso permite a un SOC detectar de forma temprana intentos de fuerza bruta o *password spraying* sobre cuentas reales, reduciendo falsos positivos generados por tráfico de cuentas de máquina.
+
+![Panel de control y visualización de intentos de inicio de sesión fallidos (Event ID 4625) refinada en Kibana](./Evidencias/03-kibana-dashboard-event-4625-refinado.png)
 ---
 
 12. Conocimientos Adquiridos
